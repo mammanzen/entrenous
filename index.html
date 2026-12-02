@@ -25,12 +25,31 @@ body{padding-top:env(safe-area-inset-top);box-sizing:border-box}
 <div id="attente"><small>MAM·MAN·ZEN</small><div><b>Entre</b> <i>Nous</i></div><a id="secours" href="https://script.google.com/macros/s/AKfycbwKAVyImTHpVo3mJDXCR4ndSghsGLcN5v6_S4MK8x9Y_7ueCG6sAqYvw_3ZAxNRHz1h/exec">Ouvrir l'appli</a></div>
 <iframe id="app" title="Entre Nous" src="https://script.google.com/macros/s/AKfycbwKAVyImTHpVo3mJDXCR4ndSghsGLcN5v6_S4MK8x9Y_7ueCG6sAqYvw_3ZAxNRHz1h/exec"></iframe>
 <script>
-// Navigateurs intégrés (Instagram, Facebook, TikTok…) : ils bloquent le cadre → on ouvre l'appli directement.
+// Navigateurs intégrés (Instagram, Facebook, TikTok…) : ils ne savent pas ouvrir l'appli → page d'aide.
 (function () {
   var ua = navigator.userAgent || '';
-  if (/Instagram|FBAN|FBAV|FB_IAB|Messenger|musical_ly|BytedanceWebview|TikTok|Snapchat|Line\//i.test(ua)) {
-    location.replace('https://script.google.com/macros/s/AKfycbwKAVyImTHpVo3mJDXCR4ndSghsGLcN5v6_S4MK8x9Y_7ueCG6sAqYvw_3ZAxNRHz1h/exec');
-  }
+  if (!/Instagram|FBAN|FBAV|FB_IAB|Messenger|musical_ly|BytedanceWebview|TikTok|Snapchat|Line\//i.test(ua)) return;
+  var LIEN = 'https://mammanzen.github.io/entrenous/';
+  document.getElementById('app').style.display = 'none';
+  var d = document.createElement('div');
+  d.style.cssText = 'position:fixed;inset:0;z-index:10;background:#F3D5CF;overflow:auto;padding:28px 24px;box-sizing:border-box;font-family:Poppins,Arial,sans-serif;color:#6A443F;text-align:center';
+  d.innerHTML = '<small style="letter-spacing:3px;font-size:11px">MAM·MAN·ZEN</small>' +
+    '<h1 style="font-family:Tinos,serif;font-weight:400;font-size:32px;color:#3E362E;margin:14px 0 8px">Une petite étape 💛</h1>' +
+    '<p style="font-size:15px;line-height:1.5">Ce navigateur intégré ne peut pas ouvrir Entre Nous. Ouvre-le dans <b>Safari</b> ou <b>Chrome</b> :</p>' +
+    '<div style="background:#F6EEE9;border-radius:16px;padding:14px 16px;text-align:left;font-size:15px;line-height:1.6;margin:14px 0">' +
+    '<b>1.</b> Touche les <b>⋯</b> (en haut ou en bas à droite)<br><b>2.</b> Choisis <b>« Ouvrir dans le navigateur »</b></div>' +
+    '<p style="font-size:14px">Ou copie le lien et colle-le dans Safari / Chrome :</p>' +
+    '<input id="lienc" readonly value="' + LIEN + '" style="width:100%;box-sizing:border-box;padding:12px;border-radius:12px;border:1px solid #CD907F;background:#F6EEE9;color:#6A443F;font-size:14px;text-align:center">' +
+    '<button id="copier" style="margin-top:12px;width:100%;padding:14px;border:0;border-radius:999px;background:#6A443F;color:#fff;font-size:16px;font-family:inherit">Copier le lien</button>' +
+    '<p style="margin-top:18px"><a href="https://script.google.com/macros/s/AKfycbwKAVyImTHpVo3mJDXCR4ndSghsGLcN5v6_S4MK8x9Y_7ueCG6sAqYvw_3ZAxNRHz1h/exec" style="color:#6A443F;font-size:13px">Essayer quand même ici</a></p>';
+  document.body.appendChild(d);
+  document.getElementById('copier').onclick = function () {
+    var inp = document.getElementById('lienc'), b = this;
+    inp.focus(); inp.select(); inp.setSelectionRange(0, 200);
+    var ok = false; try { ok = document.execCommand('copy'); } catch (e) {}
+    if (!ok && navigator.clipboard) { try { navigator.clipboard.writeText(LIEN); ok = true; } catch (e) {} }
+    b.textContent = ok ? 'Lien copié ✓ : colle-le dans Safari ou Chrome' : 'Maintiens le lien ci-dessus pour le copier';
+  };
 })();
 function icone(taille) {
   var c = document.createElement('canvas'); c.width = c.height = taille;
