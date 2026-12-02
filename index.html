@@ -25,6 +25,13 @@ body{padding-top:env(safe-area-inset-top);box-sizing:border-box}
 <div id="attente"><small>MAM·MAN·ZEN</small><div><b>Entre</b> <i>Nous</i></div><a id="secours" href="https://script.google.com/macros/s/AKfycbwKAVyImTHpVo3mJDXCR4ndSghsGLcN5v6_S4MK8x9Y_7ueCG6sAqYvw_3ZAxNRHz1h/exec">Ouvrir l'appli</a></div>
 <iframe id="app" title="Entre Nous" src="https://script.google.com/macros/s/AKfycbwKAVyImTHpVo3mJDXCR4ndSghsGLcN5v6_S4MK8x9Y_7ueCG6sAqYvw_3ZAxNRHz1h/exec"></iframe>
 <script>
+// Navigateurs intégrés (Instagram, Facebook, TikTok…) : ils bloquent le cadre → on ouvre l'appli directement.
+(function () {
+  var ua = navigator.userAgent || '';
+  if (/Instagram|FBAN|FBAV|FB_IAB|Messenger|musical_ly|BytedanceWebview|TikTok|Snapchat|Line\//i.test(ua)) {
+    location.replace('https://script.google.com/macros/s/AKfycbwKAVyImTHpVo3mJDXCR4ndSghsGLcN5v6_S4MK8x9Y_7ueCG6sAqYvw_3ZAxNRHz1h/exec');
+  }
+})();
 function icone(taille) {
   var c = document.createElement('canvas'); c.width = c.height = taille;
   var x = c.getContext('2d'), k = taille / 1024;
